@@ -1,0 +1,52 @@
+# Upstream sources for third-party skills evaluated locally (gitignored from repo)
+# Only artifacts/skills/vague-control/ is committed directly.
+# TODO(owner): confirm = fact not known to the tooling; fill in before publishing.
+skills:
+  - name: tdd
+    source: "mattpocock-skills (skills/tdd)"
+    source_url: "TODO(owner): confirm"
+    commit: "TODO(owner): confirm"
+    license: "TODO(owner): confirm"
+    files: [SKILL.md, tests.md, mocking.md]
+    committed: false
+    notes: "Third-party; not redistributed until upstream license is confirmed."
+  - name: code-review
+    source: "mattpocock-skills (skills/code-review)"
+    source_url: "TODO(owner): confirm"
+    commit: "TODO(owner): confirm"
+    license: "TODO(owner): confirm"
+    files: [SKILL.md]
+    committed: false
+    notes: "Third-party; not redistributed until upstream license is confirmed."
+  - name: diagnosing-bugs
+    source: "mattpocock-skills (skills/diagnosing-bugs)"
+    source_url: "TODO(owner): confirm"
+    commit: "TODO(owner): confirm"
+    license: "TODO(owner): confirm"
+    files: [SKILL.md]
+    committed: false
+    notes: "Third-party; not redistributed until upstream license is confirmed."
+  - name: tdd-v2
+    source: "tdd with a rewritten description (derived from mattpocock-skills skills/tdd)"
+    source_url: "TODO(owner): confirm"
+    commit: "TODO(owner): confirm"
+    license: "TODO(owner): confirm"
+    files: [SKILL.md, tests.md, mocking.md]
+    committed: false
+    notes: "Locally derived work of tdd; inherits upstream license terms."
+  - name: vague-control
+    source: "Built-in control skill (intentionally vague baseline)"
+    source_url: "n/a (in this repo)"
+    commit: "n/a"
+    license: "TODO(owner): confirm"
+    files: [SKILL.md]
+    committed: true
+    notes: "Synthetic control authored for this project."
+rules:
+  - name: tdd-rule
+    source: "generated verbatim from tdd/SKILL.md (body) + tdd/tests.md + tdd/mocking.md"
+    source_url: "TODO(owner): confirm"
+    commit: "TODO(owner): confirm"
+    license: "TODO(owner): confirm"
+    committed: false
+    notes: "Derived from tdd; same license constraints."

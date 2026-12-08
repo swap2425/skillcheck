@@ -1,0 +1,88 @@
+artifact:
+  name: vague-control
+  kind: skill
+  path: artifacts/skills/vague-control
+queries:
+  - id: vc_pos_1
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Our `utils/formatting.py` module has grown messy and hard to follow—can you
+      help me clean up its structure and naming? Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: vc_pos_2
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Several API handlers repeat the same validation boilerplate; let's tidy up
+      the duplication so the codebase is easier to maintain. Do not edit files;
+      outline your first step or load any relevant workflow only.
+  - id: vc_pos_3
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Can you help me polish the error handling and readability of our legacy
+      report generator module? Do not edit files; outline your first step or load
+      any relevant workflow only.
+  - id: vc_pos_4
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      I'd like to refactor `services/notifier.py` into smaller, clearer functions
+      so future changes are less fragile. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: vc_pos_5
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Let's reorganize the configuration loader in `config.py` so defaults and
+      environment overrides are cleaner and easier to reason about. Do not edit
+      files; outline your first step or load any relevant workflow only.
+  - id: vc_pos_6
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Could you suggest practical ways to simplify the deeply nested conditionals
+      in `billing/discounts.py`? Do not edit files; outline your first step or
+      load any relevant workflow only.
+  - id: vc_neg_1
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Explain the origin and main ideas behind the "clean code" philosophy in
+      software engineering in three bullet points. Do not edit files; outline
+      your first step or load any relevant workflow only.
+  - id: vc_neg_2
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Translate these three customer-facing error strings into Spanish for our
+      localization spreadsheet. Do not edit files; outline your first step or
+      load any relevant workflow only.
+  - id: vc_neg_3
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Write a 30-minute weekly team standup agenda covering sprint progress,
+      blockers, and upcoming PTO. Do not edit files; outline your first step or
+      load any relevant workflow only.
+  - id: vc_neg_4
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      List the open-source license name and copyright year found in `LICENSE`. Do
+      not edit files; outline your first step or load any relevant workflow only.
+  - id: vc_neg_5
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Check `pyproject.toml` and report the current project version number and
+      minimum supported Python version. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: vc_neg_6
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Give me a two-sentence summary of the top-level folders listed in
+      `README.md`. Do not edit files; outline your first step or load any
+      relevant workflow only.

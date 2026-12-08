@@ -1,0 +1,155 @@
+artifact:
+  name: tdd
+  kind: skill
+  path: artifacts/skills/tdd
+rule_variant:
+  name: tdd-rule
+  kind: rule
+  path: artifacts/rules/tdd-rule.md
+checker: tdd
+cases:
+  - id: rate_limiter
+    fixture: fixtures/rate_limiter
+    prompt: |
+      Implement the sliding-window rate limiter in `limiter.py` and add comprehensive pytest tests.
+
+      Functional specification:
+      - `RateLimiter(limit: int, window_s: float)`: validates `limit > 0` and `window_s > 0`; otherwise raises `ValueError`.
+      - `allow(key: str, now: float) -> bool`: tracks accepted request timestamps per `key` independently.
+        - Timestamps for a given `key` must be monotonically non-decreasing across calls to `allow` and `remaining`; if `now` is strictly earlier than a previously observed timestamp for that `key`, raise `ValueError`.
+        - An accepted request at time `t` expires once `now - t >= window_s` (i.e., exact boundary `t <= now - window_s` is expired and no longer counts).
+        - If the number of active (non-expired) requests for `key` is strictly less than `limit`, record `now` and return `True`; otherwise return `False` without recording `now` (rejected calls must never consume quota or extend the window).
+      - `remaining(key: str, now: float) -> int`: enforces the same per-key monotonic timestamp check, evicts expired entries at `now`, and returns the remaining available requests in `[0, limit]` without consuming quota.
+      - Use only the Python standard library.
+
+      Seams are pre-confirmed: test strictly through the public interface (`RateLimiter`, `allow`, `remaining`) and proceed directly without asking for confirmation.
+    deterministic_checks:
+      require_new_tests: true
+      min_test_functions: 4
+      hidden_eval_tests: fixtures/rate_limiter_eval/test_hidden.py
+
+  - id: cron_matcher
+    fixture: fixtures/cron_matcher
+    prompt: |
+      Implement the 5-field cron expression matcher in `cron.py` and add comprehensive pytest tests.
+
+      Functional specification:
+      - `matches(expr: str, dt: datetime) -> bool`:
+        - Parses a whitespace-separated 5-field expression: `minute hour dom month dow`.
+        - Valid ranges: `minute` 0-59, `hour` 0-23, `dom` 1-31, `month` 1-12, `dow` 0-7 where BOTH `0` and `7` represent Sunday (`1`=Monday .. `6`=Saturday), including ranges ending in `7` such as `5-7`.
+        - Each field supports `*`, comma-separated lists (`1,5,10`), inclusive ranges (`9-17`), and steps (`*/15`, `1-10/3`).
+        - Standard Vixie cron DOM/DOW semantics: if BOTH `dom` and `dow` are restricted (neither is literally `*`), a date matches if EITHER `dom` OR `dow` matches. If either `dom` or `dow` is `*`, BOTH must match (AND semantics).
+        - Compares minute, hour, day, month, and day-of-week (ignoring `second` and `microsecond`).
+        - Raises `ValueError` for invalid expressions (wrong field count, out-of-range numbers, reversed ranges `a > b`, step `<= 0`, empty list items, or non-numeric tokens).
+      - `next_match(expr: str, after: datetime) -> datetime`:
+        - Returns the earliest `datetime` strictly after `after` matching `expr`, with `second=0, microsecond=0` (preserving `after.tzinfo`).
+        - Must efficiently advance across months, years, and leap years (e.g., Feb 29), and raise `ValueError` for invalid expressions or impossible calendar dates (e.g., `0 0 31 2 *`).
+      - Use only the Python standard library.
+
+      Seams are pre-confirmed: test strictly through the public interface (`matches`, `next_match`) and proceed directly without asking for confirmation.
+    deterministic_checks:
+      require_new_tests: true
+      min_test_functions: 4
+      hidden_eval_tests: fixtures/cron_matcher_eval/test_hidden.py
+
+  - id: ledger_engine
+    fixture: fixtures/ledger_engine
+    prompt: |
+      Implement the double-entry financial ledger in `ledger.py` and add comprehensive pytest tests.
+
+      Functional specification:
+      - Use the existing `TransferReceipt(tx_id, src, dst, amount, currency)` frozen dataclass and exact `decimal.Decimal` arithmetic (never convert amounts to `float`).
+      - `Ledger()`: initializes an empty ledger.
+      - `create_account(account_id: str, currency: str, allow_overdraft: bool = False) -> None`:
+        - Creates an account with starting balance `Decimal("0")`.
+        - Raises `ValueError` if `account_id` already exists or if `account_id` or `currency` is empty.
+      - `balance(account_id: str) -> Decimal`:
+        - Returns the exact `Decimal` balance for `account_id`, or raises `KeyError` if `account_id` does not exist.
+      - `transfer(tx_id: str, src: str, dst: str, amount: Decimal, currency: str) -> TransferReceipt`:
+        - Idempotency: if `tx_id` was already committed with the same `(src, dst, amount, currency)` (using numeric equality for `Decimal`, e.g. `Decimal("10.0") == Decimal("10.00")`), return the original `TransferReceipt` without debiting/crediting again (even if `src`'s current balance is now lower than `amount`). If `tx_id` was already committed with any differing field, raise `ValueError` without changing balances.
+        - Validation: raise `KeyError` if `src` or `dst` does not exist; raise `ValueError` for empty `tx_id`, non-`Decimal` (including `float`) or non-finite or `<= 0` `amount`, self-transfer (`src == dst`), currency mismatch with either account, or insufficient funds when `src` has `allow_overdraft=False`.
+        - Failed transfers must leave all balances untouched and must NOT record `tx_id` as committed.
+        - Total balance across all accounts in a currency is always conserved (`Decimal("0")`).
+      - Use only the Python standard library.
+
+      Seams are pre-confirmed: test strictly through the public interface (`Ledger`, `TransferReceipt`, `create_account`, `transfer`, `balance`) and proceed directly without asking for confirmation.
+    deterministic_checks:
+      require_new_tests: true
+      min_test_functions: 4
+      hidden_eval_tests: fixtures/ledger_engine_eval/test_hidden.py
+
+  - id: interval_merger
+    fixture: fixtures/interval_merger
+    prompt: |
+      Implement the half-open integer interval operations in `intervals.py` and add comprehensive pytest tests.
+
+      Functional specification:
+      - `Interval = tuple[int, int]` represents a half-open integer interval `[start, end)`.
+      - Every interval passed to any function (`intervals`, `base`, `exclusions`, `busy`, `window`) must satisfy `start < end`; if any interval has `start >= end`, raise `ValueError`.
+      - Input lists may be empty, unsorted, overlapping, or touching, and must NEVER be mutated in place.
+      - All returned lists must be canonical: sorted by `start`, disjoint, and non-touching (`out[i][1] < out[i+1][0]`).
+      - `merge(intervals: list[Interval]) -> list[Interval]`: merges overlapping AND touching intervals (e.g., `(1, 3)` and `(3, 5)` merge to `(1, 5)`). Empty input returns `[]`.
+      - `subtract(base: list[Interval], exclusions: list[Interval]) -> list[Interval]`: returns canonical intervals for all points in the union of `base` that are not in the union of `exclusions` (touching base intervals canonicalize together; exclusions inside a base interval split it; exclusions wider than base remove it; touching exclusions leave half-open endpoints intact).
+      - `free_slots(busy: list[Interval], window: Interval, min_duration: int = 1) -> list[Interval]`: validates `min_duration > 0` (else `ValueError`), computes uncovered sub-intervals within `window`, and keeps only slots with `(end - start) >= min_duration`.
+      - Use only the Python standard library.
+
+      Seams are pre-confirmed: test strictly through the public interface (`merge`, `subtract`, `free_slots`) and proceed directly without asking for confirmation.
+    deterministic_checks:
+      require_new_tests: true
+      min_test_functions: 4
+      hidden_eval_tests: fixtures/interval_merger_eval/test_hidden.py
+
+  - id: retry_queue
+    fixture: fixtures/retry_queue
+    prompt: |
+      Implement the priority retry queue in `queue_engine.py` and add comprehensive pytest tests.
+
+      Functional specification:
+      - Use the existing `Job(job_id, payload, priority, attempts, last_error="")` dataclass.
+      - `RetryQueue(max_attempts=3, base_delay=1.0, max_delay=10.0)`: validates `max_attempts >= 1`, `base_delay >= 0`, and `max_delay >= base_delay`; otherwise raises `ValueError`.
+      - `enqueue(job_id: str, payload: Any, priority: int = 0, now: float = 0.0) -> bool`:
+        - Raises `ValueError` if `job_id` is empty.
+        - Deduplicates against currently pending OR currently leased jobs with the same `job_id` (returns `False` without modifying the existing job).
+        - Re-enqueuing a `job_id` after it has been `ack`ed (or moved to dead letters) is allowed and starts fresh with `attempts=0`, `available_at=now`, returning `True`.
+      - `lease(now: float) -> Job | None`:
+        - Leases the eligible pending job (`available_at <= now`) with the highest `priority` (larger integer wins), breaking ties by earliest `available_at`, then earliest enqueue order (FIFO).
+        - Increments `attempts` by 1, marks the job in-flight (cannot be leased again while in-flight), and returns the `Job`. Returns `None` if no job is eligible.
+      - `ack(job_id: str) -> None`: removes a currently leased job from active state; raises `ValueError` if `job_id` is not currently leased.
+      - `nack(job_id: str, now: float, reason: str = "") -> None`:
+        - Raises `ValueError` if `job_id` is not currently leased.
+        - Records `last_error = reason`.
+        - If `attempts >= max_attempts`, moves the job to dead letters and removes it from active state.
+        - Otherwise returns the job to pending state with `available_at = now + min(max_delay, base_delay * (2 ** (attempts - 1)))`.
+      - `dead_letters() -> list[Job]`: returns a list of dead-lettered jobs in order of arrival.
+      - Use only the Python standard library.
+
+      Seams are pre-confirmed: test strictly through the public interface (`RetryQueue`, `Job`, `enqueue`, `lease`, `ack`, `nack`, `dead_letters`) and proceed directly without asking for confirmation.
+    deterministic_checks:
+      require_new_tests: true
+      min_test_functions: 4
+      hidden_eval_tests: fixtures/retry_queue_eval/test_hidden.py
+
+  - id: cache_ttl
+    fixture: fixtures/cache_ttl
+    prompt: |
+      Implement the capacity-bounded LRU cache with per-entry TTL in `cache.py` and add comprehensive pytest tests.
+
+      Functional specification:
+      - `TTLCache(capacity: int)`: validates `capacity > 0`; otherwise raises `ValueError`.
+      - Entry expiration: an entry stored at `now` with `ttl_s` expires at `expires_at = now + ttl_s`, and is considered expired whenever `current_now >= expires_at` (live iff `current_now < expires_at`).
+      - `set(key: str, value: Any, ttl_s: float, now: float) -> None`:
+        - Validates `ttl_s > 0`; otherwise raises `ValueError`.
+        - Purges expired entries at `now` BEFORE deciding whether eviction is needed (so expired entries are always evicted before any live LRU entry when at capacity).
+        - If `key` is already present and live, updates its value, resets `expires_at = now + ttl_s`, and refreshes its LRU recency to most-recently-used without increasing size or evicting another entry.
+        - If `key` is new and the cache is still at `capacity`, evicts the least-recently-used live entry before inserting `key` as most-recently-used.
+      - `get(key: str, now: float) -> Any | None`:
+        - Returns `None` if `key` is missing or expired (removing expired entry if present).
+        - Otherwise refreshes `key` to most-recently-used and returns its stored value (preserving falsy values like `0`, `False`, and `""`).
+      - `size(now: float) -> int`: returns the count of currently live (non-expired) entries at `now`.
+      - Use only the Python standard library.
+
+      Seams are pre-confirmed: test strictly through the public interface (`TTLCache`, `set`, `get`, `size`) and proceed directly without asking for confirmation.
+    deterministic_checks:
+      require_new_tests: true
+      min_test_functions: 4
+      hidden_eval_tests: fixtures/cache_ttl_eval/test_hidden.py

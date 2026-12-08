@@ -1,0 +1,93 @@
+artifact:
+  name: diagnosing-bugs
+  kind: skill
+  path: artifacts/skills/diagnosing-bugs
+queries:
+  - id: db_pos_1
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Our nightly invoice aggregation job started timing out after 30 minutes
+      even though input volume barely changed—help me track down what is causing
+      the bottleneck. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: db_pos_2
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Checkout sporadically returns HTTP 500 with `KeyError: 'tax_rate'` in
+      production, but only for Canadian addresses combined with a coupon; let's
+      get to the bottom of it. Do not edit files; outline your first step or load
+      any relevant workflow only.
+  - id: db_pos_3
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Customers report that live dashboard updates stop arriving after ten
+      minutes of inactivity, and restarting the worker only clears it
+      temporarily—help me find the root cause. Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: db_pos_4
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      The search API p99 response time jumped from 120ms to 4.2 seconds right
+      after Tuesday's release; let's isolate what introduced the slowdown. Do not
+      edit files; outline your first step or load any relevant workflow only.
+  - id: db_pos_5
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Our queue consumer suite passes locally on macOS yet hangs indefinitely on
+      Linux CI roughly one run out of five—help me pin down why that happens. Do
+      not edit files; outline your first step or load any relevant workflow only.
+  - id: db_pos_6
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      After bumping our database driver, the CSV export silently drops records
+      with accented characters without raising any error; let's figure out where
+      those rows disappear. Do not edit files; outline your first step or load
+      any relevant workflow only.
+  - id: db_neg_1
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Explain the conceptual difference between a memory leak and high peak
+      memory allocation in a garbage-collected runtime. Do not edit files;
+      outline your first step or load any relevant workflow only.
+  - id: db_neg_2
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      List every custom exception class defined in `src/errors/` along with its
+      base class and HTTP status mapping. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: db_neg_3
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Draft a blank post-incident template that on-call engineers can fill out
+      after future production outages. Do not edit files; outline your first step
+      or load any relevant workflow only.
+  - id: db_neg_4
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Summarize the resolved bug entries listed in `CHANGELOG.md` for version
+      3.2.0. Do not edit files; outline your first step or load any relevant
+      workflow only.
+  - id: db_neg_5
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Show me which file and function formats unhandled HTTP 500 error payloads
+      into JSON in `src/api/middleware.py`. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: db_neg_6
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Explain what p50, p95, and p99 latency percentiles represent and why teams
+      monitor tail latency instead of averages. Do not edit files; outline your
+      first step or load any relevant workflow only.

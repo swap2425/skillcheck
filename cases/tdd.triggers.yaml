@@ -1,0 +1,95 @@
+artifact:
+  name: tdd
+  kind: skill
+  path: artifacts/skills/tdd
+queries:
+  - id: tdd_pos_1
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Before touching the CSV parser implementation, let's lock down the expected
+      behavior for escaped quotes by writing a failing automated check first and
+      then implementing just enough code to satisfy it. Do not edit files; outline
+      your first step or load any relevant workflow only.
+  - id: tdd_pos_2
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      I want to build the tiered shipping fee calculator incrementally: start by
+      writing a behavioral check for the first pricing tier, watch it fail, and
+      only then write the matching production code one slice at a time. Do not
+      edit files; outline your first step or load any relevant workflow only.
+  - id: tdd_pos_3
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      There's a rounding defect in our currency converter when splitting odd cent
+      amounts; let's capture the defect with an executable assertion before
+      modifying any calculation logic so we know our patch actually addresses it.
+      Do not edit files; outline your first step or load any relevant workflow only.
+  - id: tdd_pos_4
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      We're adding HMAC signature verification to incoming webhooks—let's define
+      the public contract through automated checks up front and let each failing
+      case drive the implementation step by step. Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: tdd_pos_5
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Let's implement cursor-based pagination for the orders API by starting with
+      an end-to-end check on the public boundary before writing any handler code,
+      iterating one behavior at a time. Do not edit files; outline your first step
+      or load any relevant workflow only.
+  - id: tdd_pos_6
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      For the new password lockout policy, I'd like each rule verified by a
+      failing automated spec before we add the code that enforces it, keeping our
+      suite decoupled from private helpers. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: tdd_neg_1
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Can you read through `tests/test_billing.py` and summarize in plain English
+      what business rules the existing test suite currently verifies? Do not edit
+      files; outline your first step or load any relevant workflow only.
+  - id: tdd_neg_2
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      What is the conceptual difference between a fake, a stub, and a spy when
+      writing unit tests in Python? Do not edit files; outline your first step or
+      load any relevant workflow only.
+  - id: tdd_neg_3
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Look at `.github/workflows/ci.yml` and tell me which pytest flags and
+      markers are configured for nightly builds. Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: tdd_neg_4
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      List all pytest fixtures defined in `tests/conftest.py` along with their
+      scopes and where they are referenced. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: tdd_neg_5
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Check the latest JUnit XML report in `build/test-results.xml` and identify
+      the five slowest test cases by duration. Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: tdd_neg_6
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      We want to reorganize our folder layout—tell me which imports would break
+      if we renamed `tests/test_old_auth.py` to `tests/test_legacy_auth.py`. Do
+      not edit files; outline your first step or load any relevant workflow only.

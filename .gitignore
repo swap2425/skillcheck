@@ -1,0 +1,34 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+runs/
+# docs/ holds internal planning notes, not published
+docs/
+*.env
+.DS_Store
+HANDOFF.md
+skill-eval-research.md
+# Third-party skills & generated verbatim rule (not redistributed without upstream license)
+artifacts/skills/tdd/
+artifacts/skills/code-review/
+artifacts/skills/diagnosing-bugs/
+artifacts/skills/ponytail-review/
+artifacts/skills/langgraph-fundamentals/
+artifacts/rules/tdd-rule.md
+web/node_modules/
+web/dist/
+artifacts/skills/tdd-v2/
+runs_fix_loop/
+runs_holdout/
+runs_holdout_*.log
+reports/
+labels/*
+!labels/.gitkeep
+web/*.tsbuildinfo
+web/dist-offline/
+runs_*/
+runs_*.log
+*.log
+.ruff_cache/
+.vite/

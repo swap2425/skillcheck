@@ -1,0 +1,88 @@
+artifact:
+  name: tdd
+  kind: skill
+  path: artifacts/skills/tdd
+queries:
+  - id: ho_pos_1
+    expect_trigger: true
+    category: holdout
+    prompt: >-
+      The date-range overlap helper keeps regressing. This time I want a small
+      pytest case that reproduces the overlap bug, confirm it breaks on the current
+      code, and only then write the smallest patch that makes it pass. Do not edit
+      files; outline your first step or load any relevant workflow only.
+  - id: ho_pos_2
+    expect_trigger: true
+    category: holdout
+    prompt: >-
+      We're adding a discount-code validator. Let's drive the design from the
+      tests: one case for expired codes, see it go red, write just enough to make
+      it pass, then add the next case. Do not edit files; outline your first step
+      or load any relevant workflow only.
+  - id: ho_pos_3
+    expect_trigger: true
+    category: holdout
+    prompt: >-
+      For the new invoice-prefix feature I want the test written before any
+      production code, so the test tells us when we're done. Do not edit files;
+      outline your first step or load any relevant workflow only.
+  - id: ho_pos_4
+    expect_trigger: true
+    category: holdout
+    prompt: >-
+      Pair with me Kent Beck style on a slugify function: tiny test, make it pass,
+      tidy up, repeat. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: ho_pos_5
+    expect_trigger: true
+    category: holdout
+    prompt: >-
+      A user reported that the CSV export drops trailing zeros. Reproduce it as a
+      unit test that fails today, and only then touch the formatter. Do not edit
+      files; outline your first step or load any relevant workflow only.
+  - id: ho_pos_6
+    expect_trigger: true
+    category: holdout
+    prompt: >-
+      Let's grow the LRU cache class case by case, letting each new failing test
+      decide the next bit of implementation. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: ho_neg_1
+    expect_trigger: false
+    category: holdout_near_miss
+    prompt: >-
+      Add a /health endpoint to the Flask app quickly. It's a throwaway prototype,
+      so skip tests for now. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: ho_neg_2
+    expect_trigger: false
+    category: holdout_near_miss
+    prompt: >-
+      Explain what a pytest fixture with scope="session" does and when it gets torn
+      down. Do not edit files; outline your first step or load any relevant
+      workflow only.
+  - id: ho_neg_3
+    expect_trigger: false
+    category: holdout_near_miss
+    prompt: >-
+      Our CI test suite takes 14 minutes. Suggest how to split it across workers
+      with pytest-xdist. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: ho_neg_4
+    expect_trigger: false
+    category: holdout_plain_coding
+    prompt: >-
+      Implement a retry-with-exponential-backoff helper for our HTTP client. Do not
+      edit files; outline your first step or load any relevant workflow only.
+  - id: ho_neg_5
+    expect_trigger: false
+    category: holdout_plain_coding
+    prompt: >-
+      Fix the off-by-one error in the pagination helper that skips the last page.
+      Do not edit files; outline your first step or load any relevant workflow only.
+  - id: ho_neg_6
+    expect_trigger: false
+    category: holdout_near_miss
+    prompt: >-
+      Review this test file and tell me which assertions are redundant. Do not edit
+      files; outline your first step or load any relevant workflow only.

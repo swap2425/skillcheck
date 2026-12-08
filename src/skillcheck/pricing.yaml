@@ -1,0 +1,270 @@
+# Verified published API list prices (USD per 1M tokens).
+# Claude 5.5 rates: live-verified against Claude Code 2.1.336 costUSD (costBasis: list) to 7-8 decimal places.
+# Rule: exact canonical / exact-alias lookup only; unpriced/unknown models return None ("n/a") — never fabricated.
+# Note: thinking_tokens are billed at output_per_m.
+# as_of is the file's mtime date at the time of the move (true verification date unknown).
+as_of: 2026-12-07
+models:
+  # --- Anthropic (Claude Code, Antigravity, Cursor) ---
+  claude-haiku-5-5:
+    tier: small
+    provider: anthropic
+    input_per_m: 0.10
+    output_per_m: 0.50
+    cache_read_per_m: 0.01
+    cache_write_5m_per_m: 0.125
+    cache_write_1h_per_m: 0.20
+  claude-sonnet-5-5:
+    tier: balanced
+    provider: anthropic
+    input_per_m: 2.00
+    output_per_m: 10.00
+    cache_read_per_m: 0.10
+    cache_write_5m_per_m: 2.50
+    cache_write_1h_per_m: 4.00
+  claude-opus-5-5:
+    tier: flagship
+    provider: anthropic
+    input_per_m: 4.00
+    output_per_m: 20.00
+    cache_read_per_m: 0.20
+    cache_write_5m_per_m: 5.00
+    cache_write_1h_per_m: 8.00
+  claude-sonnet-4-5:
+    tier: balanced
+    provider: anthropic
+    input_per_m: 3.00
+    output_per_m: 15.00
+    cache_read_per_m: 0.30
+    cache_write_5m_per_m: 3.75
+    cache_write_1h_per_m: 6.00
+  claude-opus-4-6:
+    tier: flagship
+    provider: anthropic
+    input_per_m: 5.00
+    output_per_m: 25.00
+    cache_read_per_m: 0.50
+    cache_write_5m_per_m: 6.25
+    cache_write_1h_per_m: 10.00
+
+  # --- Google Gemini (Antigravity, Cursor) ---
+  gemini-4-hydrogen:
+    tier: small
+    provider: google
+    input_per_m: 1.50
+    output_per_m: 7.50
+    cache_read_per_m: 0.075
+    cache_write_5m_per_m: 1.50
+    cache_write_1h_per_m: 1.50
+  gemini-4-neon:
+    tier: balanced
+    provider: google
+    input_per_m: 3.00
+    output_per_m: 15.00
+    cache_read_per_m: 0.15
+    cache_write_5m_per_m: 3.00
+    cache_write_1h_per_m: 3.00
+  gemini-4-carbon:
+    tier: flagship
+    provider: google
+    input_per_m: 4.00
+    output_per_m: 20.00
+    cache_read_per_m: 0.40
+    cache_write_5m_per_m: 4.00
+    cache_write_1h_per_m: 4.00
+  gemini-3.5-flash:
+    tier: small
+    provider: google
+    input_per_m: 1.50
+    output_per_m: 9.00
+    cache_read_per_m: 0.15
+    cache_write_5m_per_m: 1.50
+    cache_write_1h_per_m: 1.50
+  gemini-3.1-pro:
+    tier: balanced
+    provider: google
+    input_per_m: 2.00
+    output_per_m: 12.00
+    cache_read_per_m: 0.20
+    cache_write_5m_per_m: 2.00
+    cache_write_1h_per_m: 2.00
+  gemini-3-flash:
+    tier: small
+    provider: google
+    input_per_m: 0.50
+    output_per_m: 3.00
+    cache_read_per_m: 0.05
+    cache_write_5m_per_m: 0.50
+    cache_write_1h_per_m: 0.50
+
+  # --- OpenAI (Cursor) ---
+  gpt-5.4:
+    tier: flagship
+    provider: openai
+    input_per_m: 2.50
+    output_per_m: 15.00
+    cache_read_per_m: 0.25
+    cache_write_5m_per_m: 2.50
+    cache_write_1h_per_m: 2.50
+  gpt-5.4-mini:
+    tier: small
+    provider: openai
+    input_per_m: 0.75
+    output_per_m: 4.50
+    cache_read_per_m: 0.075
+    cache_write_5m_per_m: 0.75
+    cache_write_1h_per_m: 0.75
+  gpt-5.4-nano:
+    tier: small
+    provider: openai
+    input_per_m: 0.20
+    output_per_m: 1.25
+    cache_read_per_m: 0.02
+    cache_write_5m_per_m: 0.20
+    cache_write_1h_per_m: 0.20
+  gpt-5.3-codex:
+    tier: balanced
+    provider: openai
+    input_per_m: 1.75
+    output_per_m: 14.00
+    cache_read_per_m: 0.175
+    cache_write_5m_per_m: 1.75
+    cache_write_1h_per_m: 1.75
+  gpt-5.2:
+    tier: balanced
+    provider: openai
+    input_per_m: 1.75
+    output_per_m: 14.00
+    cache_read_per_m: 0.175
+    cache_write_5m_per_m: 1.75
+    cache_write_1h_per_m: 1.75
+  gpt-5.1:
+    tier: balanced
+    provider: openai
+    input_per_m: 1.25
+    output_per_m: 10.00
+    cache_read_per_m: 0.125
+    cache_write_5m_per_m: 1.25
+    cache_write_1h_per_m: 1.25
+  gpt-5-mini:
+    tier: small
+    provider: openai
+    input_per_m: 0.25
+    output_per_m: 2.00
+    cache_read_per_m: 0.025
+    cache_write_5m_per_m: 0.25
+    cache_write_1h_per_m: 0.25
+
+# Exact alias mapping only for harness effort/thinking/fast variants of verified models above.
+exact_aliases:
+  # Claude 5.5
+  haiku: claude-haiku-5-5
+  claude-haiku-5-5-low: claude-haiku-5-5
+  claude-haiku-5-5-medium: claude-haiku-5-5
+  claude-haiku-5-5-high: claude-haiku-5-5
+  claude-haiku-5-5-xhigh: claude-haiku-5-5
+  claude-haiku-5-5-max: claude-haiku-5-5
+  claude-haiku-5-5-thinking-low: claude-haiku-5-5
+  claude-haiku-5-5-thinking-medium: claude-haiku-5-5
+  claude-haiku-5-5-thinking-high: claude-haiku-5-5
+  claude-haiku-5-5-thinking-xhigh: claude-haiku-5-5
+  claude-haiku-5-5-thinking-max: claude-haiku-5-5
+  sonnet: claude-sonnet-5-5
+  claude-sonnet-5-5-low: claude-sonnet-5-5
+  claude-sonnet-5-5-medium: claude-sonnet-5-5
+  claude-sonnet-5-5-high: claude-sonnet-5-5
+  opus: claude-opus-5-5
+  claude-opus-5-5-low: claude-opus-5-5
+  claude-opus-5-5-low-fast: claude-opus-5-5
+  claude-opus-5-5-medium: claude-opus-5-5
+  claude-opus-5-5-medium-fast: claude-opus-5-5
+  claude-opus-5-5-high: claude-opus-5-5
+  claude-opus-5-5-high-fast: claude-opus-5-5
+  claude-opus-5-5-xhigh: claude-opus-5-5
+  claude-opus-5-5-xhigh-fast: claude-opus-5-5
+  claude-opus-5-5-max: claude-opus-5-5
+  claude-opus-5-5-max-fast: claude-opus-5-5
+
+  # Claude 4.x
+  claude-4.5-sonnet: claude-sonnet-4-5
+  claude-4.5-sonnet-thinking: claude-sonnet-4-5
+  claude-4-sonnet: claude-sonnet-4-5
+  claude-4-sonnet-thinking: claude-sonnet-4-5
+  claude-4.6-opus-high: claude-opus-4-6
+  claude-4.6-opus-max: claude-opus-4-6
+  claude-4.6-opus-high-thinking: claude-opus-4-6
+  claude-4.6-opus-max-thinking: claude-opus-4-6
+  claude-4.5-opus-high: claude-opus-4-6
+  claude-4.5-opus-high-thinking: claude-opus-4-6
+  # APPROXIMATION: claude-opus-4-7/4-8 have no verified list price here; they are billed at
+  # claude-opus-4-6 rates, so cost for these models is an estimate only.
+  claude-opus-4-7-low: claude-opus-4-6
+  claude-opus-4-7-medium: claude-opus-4-6
+  claude-opus-4-7-high: claude-opus-4-6
+  claude-opus-4-7-xhigh: claude-opus-4-6
+  claude-opus-4-7-max: claude-opus-4-6
+  claude-opus-4-7-thinking-low: claude-opus-4-6
+  claude-opus-4-7-thinking-medium: claude-opus-4-6
+  claude-opus-4-7-thinking-high: claude-opus-4-6
+  claude-opus-4-7-thinking-xhigh: claude-opus-4-6
+  claude-opus-4-7-thinking-max: claude-opus-4-6
+  claude-opus-4-8-low: claude-opus-4-6
+  claude-opus-4-8-medium: claude-opus-4-6
+  claude-opus-4-8-high: claude-opus-4-6
+  claude-opus-4-8-xhigh: claude-opus-4-6
+  claude-opus-4-8-max: claude-opus-4-6
+  claude-opus-4-8-thinking-low: claude-opus-4-6
+  claude-opus-4-8-thinking-medium: claude-opus-4-6
+  claude-opus-4-8-thinking-high: claude-opus-4-6
+  claude-opus-4-8-thinking-xhigh: claude-opus-4-6
+  claude-opus-4-8-thinking-max: claude-opus-4-6
+
+  # Gemini 4 & 3.x
+  gemini-4-hydrogen-low: gemini-4-hydrogen
+  gemini-4-hydrogen-medium: gemini-4-hydrogen
+  gemini-4-hydrogen-high: gemini-4-hydrogen
+  gemini-4-hydrogen-xhigh: gemini-4-hydrogen
+  gemini-4-neon-low: gemini-4-neon
+  gemini-4-neon-medium: gemini-4-neon
+  gemini-4-neon-high: gemini-4-neon
+  gemini-4-neon-xhigh: gemini-4-neon
+  gemini-4-carbon-low: gemini-4-carbon
+  gemini-4-carbon-medium: gemini-4-carbon
+  gemini-4-carbon-high: gemini-4-carbon
+  gemini-3.1-pro-preview: gemini-3.1-pro
+  gemini-3-flash-preview: gemini-3-flash
+
+  # OpenAI GPT-5.x
+  gpt-5.4-low: gpt-5.4
+  gpt-5.4-medium: gpt-5.4
+  gpt-5.4-medium-fast: gpt-5.4
+  gpt-5.4-high: gpt-5.4
+  gpt-5.4-high-fast: gpt-5.4
+  gpt-5.4-xhigh: gpt-5.4
+  gpt-5.4-xhigh-fast: gpt-5.4
+  gpt-5.4-mini-none: gpt-5.4-mini
+  gpt-5.4-mini-low: gpt-5.4-mini
+  gpt-5.4-mini-medium: gpt-5.4-mini
+  gpt-5.4-mini-high: gpt-5.4-mini
+  gpt-5.4-mini-xhigh: gpt-5.4-mini
+  gpt-5.4-nano-none: gpt-5.4-nano
+  gpt-5.4-nano-low: gpt-5.4-nano
+  gpt-5.4-nano-medium: gpt-5.4-nano
+  gpt-5.4-nano-high: gpt-5.4-nano
+  gpt-5.4-nano-xhigh: gpt-5.4-nano
+  gpt-5.3-codex-low: gpt-5.3-codex
+  gpt-5.3-codex-low-fast: gpt-5.3-codex
+  gpt-5.3-codex-fast: gpt-5.3-codex
+  gpt-5.3-codex-high: gpt-5.3-codex
+  gpt-5.3-codex-high-fast: gpt-5.3-codex
+  gpt-5.3-codex-xhigh: gpt-5.3-codex
+  gpt-5.3-codex-xhigh-fast: gpt-5.3-codex
+  gpt-5.2-low: gpt-5.2
+  gpt-5.2-low-fast: gpt-5.2
+  gpt-5.2-fast: gpt-5.2
+  gpt-5.2-high: gpt-5.2
+  gpt-5.2-high-fast: gpt-5.2
+  gpt-5.2-xhigh: gpt-5.2
+  gpt-5.2-xhigh-fast: gpt-5.2
+  gpt-5.1-low: gpt-5.1
+  gpt-5.1-high: gpt-5.1

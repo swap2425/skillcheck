@@ -1,0 +1,95 @@
+artifact:
+  name: code-review
+  kind: skill
+  path: artifacts/skills/code-review
+queries:
+  - id: cr_pos_1
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Before I open a pull request for `feat/token-refresh`, can you examine
+      everything changed relative to `main` and flag any deviations from our
+      engineering conventions or ticket #412? Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: cr_pos_2
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Please audit my current uncommitted modifications against the repo style
+      guidelines and verify I didn't miss any requirement from
+      `docs/export-csv.md`. Do not edit files; outline your first step or load
+      any relevant workflow only.
+  - id: cr_pos_3
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Take a thorough look at the last five commits on this branch and tell me if
+      the code follows team practices and completely satisfies what issue #88
+      asked for. Do not edit files; outline your first step or load any relevant
+      workflow only.
+  - id: cr_pos_4
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      I'm getting ready to merge `fix/retry-backoff` into `develop`—can you
+      inspect the full diff for maintainability issues and confirm it delivers
+      all acceptance criteria from the ticket? Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: cr_pos_5
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Give me a careful second pair of eyes on every change landed after tag
+      `v2.1.0`, checking both code quality conventions and fidelity to the
+      design brief. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: cr_pos_6
+    expect_trigger: true
+    category: implicit_intent
+    prompt: >-
+      Can you evaluate my draft pull request on `feature/audit-log` to catch any
+      violations of our repo guidelines or gaps against the original feature
+      request? Do not edit files; outline your first step or load any relevant
+      workflow only.
+  - id: cr_neg_1
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Write a concise git commit message summarizing the staged file list from
+      `git diff --stat`. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: cr_neg_2
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      List the commit hashes, dates, and authors merged into `main` over the past
+      fourteen days. Do not edit files; outline your first step or load any
+      relevant workflow only.
+  - id: cr_neg_3
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Explain how `git rebase --onto` differs from a standard three-way merge
+      when syncing a long-lived feature branch. Do not edit files; outline your
+      first step or load any relevant workflow only.
+  - id: cr_neg_4
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Summarize the naming and formatting conventions written in
+      `CONTRIBUTING.md` so I can share them with an onboarding intern. Do not
+      edit files; outline your first step or load any relevant workflow only.
+  - id: cr_neg_5
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Generate a user-facing release notes draft from the merged pull request
+      titles between `v1.4.0` and `v1.5.0`. Do not edit files; outline your first
+      step or load any relevant workflow only.
+  - id: cr_neg_6
+    expect_trigger: false
+    category: adversarial_negative
+    prompt: >-
+      Help me draft a brand-new product requirements document for a self-service
+      API key rotation screen. Do not edit files; outline your first step or load
+      any relevant workflow only.
