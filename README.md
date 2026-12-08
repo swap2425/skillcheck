@@ -22,12 +22,28 @@ Agent Skills (`SKILL.md`) promise *"write once, run everywhere"*, yet coding-age
 
 ## Prerequisites
 
-- Python 3.12+ and [uv](https://docs.astral.sh/uv/); Node 20+ only for the web UI.
+- Python 3.12+ and [uv](https://docs.astral.sh/uv/); Node 22.22+ (or 24+) only for the web UI.
 - The harness CLIs you target, installed **and logged in**: `claude`, `agy` (Antigravity), `agent` (Cursor).
 - **`skillcheck run` spends real money.** Runs are capped by `--max-estimated-usd` (default 35) and `--max-wall-minutes`.
 - **Agents run with your file access** (Bash tool, `--dangerously-skip-permissions` / `--force`). Use a throwaway VM or container for any suite you do not trust.
 - With `CURSOR_API_KEY` set, Cursor runs in a clean temp `HOME`; without it Cursor runs in "real user setup" mode (your own config and login).
 - Run from a repo checkout: `checkers/`, `cases/`, and `fixtures/` are not included in the wheel.
+
+## Harness setup & login
+
+Install and authenticate only the harnesses you plan to evaluate:
+
+- **Claude Code (`claude`)**: run `claude auth login` (verify with `claude auth status`) or export `ANTHROPIC_API_KEY`. Always runs isolated via `--setting-sources project --strict-mcp-config --plugin-dir`.
+- **Antigravity (`agy`)**: sign in via the Antigravity app or CLI once (verify with `agy --version`). `skillcheck` copies only the 5 static auth/config files under `~/.gemini/` into a temporary `HOME` (zero user plugins, MCP servers, or history).
+- **Cursor (`agent`)**:
+  - **Clean-room (recommended):** `export CURSOR_API_KEY=...` — runs inside an isolated temp `HOME`.
+  - **Subscription login (`not sandboxed`):** run `agent login` (verify with `agent status`) — runs under your real `HOME` and is explicitly marked `not sandboxed` in reports and the UI.
+
+Verify auth and isolation before a full matrix (spends a small amount of API usage; include only the harnesses you have installed):
+
+```bash
+uv run skillcheck spike --targets claude:haiku,antigravity:gemini-4-hydrogen-low,cursor:claude-haiku-5-5-low
+```
 
 ## Quickstart
 
